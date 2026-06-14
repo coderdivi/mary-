@@ -1,0 +1,77 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --font-sans: 'Satoshi', 'Inter', sans-serif;
+  --font-serif: 'Fraunces', Georgia, serif;
+
+  /* Warm amber/golden yellow palette — personal, inviting, warm */
+  --background:   #FFFBF4;
+  --bg2:          #FFF5E4;
+  --bg3:          #FEE9C8;
+  --ink:          #1C1712;
+  --ink2:         #362E22;
+  --muted:        #7A6A52;
+  --accent:       #C97B2E;
+  --accent-h:     #A8631F;
+  --accent-lt:    #F5D9A8;
+  --accent-ul:    #FEF3E2;
+  --surface:      #FFFFFF;
+  --border:       rgba(28,23,18,0.1);
+
+  /* Map to shadcn tokens */
+  --foreground:            var(--ink);
+  --card:                  var(--surface);
+  --card-foreground:       var(--ink);
+  --primary:               var(--accent);
+  --primary-foreground:    #FFFFFF;
+  --secondary:             var(--bg2);
+  --secondary-foreground:  var(--ink);
+  --muted-foreground:      var(--muted);
+  --border:                rgba(28,23,18,0.1);
+  --input-background:      var(--bg2);
+  --ring:                  var(--accent);
+  --radius:                0.625rem;
+}
+
+@theme inline {
+  --color-background:          var(--background);
+  --color-foreground:          var(--foreground);
+  --color-card:                var(--card);
+  --color-card-foreground:     var(--card-foreground);
+  --color-primary:             var(--primary);
+  --color-primary-foreground:  var(--primary-foreground);
+  --color-secondary:           var(--secondary);
+  --color-secondary-foreground:var(--secondary-foreground);
+  --color-muted:               var(--bg2);
+  --color-muted-foreground:    var(--muted-foreground);
+  --color-accent:              var(--accent);
+  --color-accent-foreground:   var(--primary-foreground);
+  --color-border:              var(--border);
+  --color-input:               transparent;
+  --color-input-background:    var(--input-background);
+  --color-ring:                var(--ring);
+  --radius-sm:                 calc(var(--radius) - 4px);
+  --radius-md:                 calc(var(--radius) - 2px);
+  --radius-lg:                 var(--radius);
+  --radius-xl:                 calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    background: var(--background);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,h2,h3,h4,h5,h6 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--ink);
+  }
+  p,span,a,li,button,input,textarea,label,select {
+    font-family: var(--font-sans);
+  }
+}
